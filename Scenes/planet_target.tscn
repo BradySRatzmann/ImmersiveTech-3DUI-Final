@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://d3ct0fhurxm4e"]
+
+[ext_resource type="Script" uid="uid://dum6ucmqlta5q" path="res://Scripts/planet_target.gd" id="1_g5pj7"]
+[ext_resource type="AudioStream" uid="uid://dsmsm5e8c32u2" path="res://Audio/nice.wav" id="2_suuhm"]
+[ext_resource type="AudioStream" uid="uid://cpsg0f3gjws0d" path="res://Audio/great.wav" id="3_2yg2i"]
+[ext_resource type="AudioStream" uid="uid://lns0m22dfcdy" path="res://Audio/exe.wav" id="4_36a2b"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_e3fpe"]
+radius = 0.75
+height = 1.5
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_kl638"]
+radius = 1.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_7g42v"]
+radius = 5.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_50pog"]
+radius = 1.0
+
+[node name="PlanetTarget" type="Node3D" unique_id=2094087023]
+script = ExtResource("1_g5pj7")
+
+[node name="PlanetMesh" type="MeshInstance3D" parent="." unique_id=193896146]
+mesh = SubResource("SphereMesh_e3fpe")
+
+[node name="Planet Body" type="StaticBody3D" parent="." unique_id=170402170]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Planet Body" unique_id=966082177]
+shape = SubResource("SphereShape3D_kl638")
+
+[node name="GravityField" type="Area3D" parent="." unique_id=138248173]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GravityField" unique_id=916112262]
+shape = SubResource("SphereShape3D_7g42v")
+
+[node name="ScoreArea" type="Area3D" parent="." unique_id=786606572]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ScoreArea" unique_id=1622397513]
+shape = SubResource("SphereShape3D_50pog")
+
+[node name="Orbiting Objects" type="Node3D" parent="." unique_id=1556570985]
+
+[node name="NiceAudio" type="AudioStreamPlayer" parent="." unique_id=110033569]
+stream = ExtResource("2_suuhm")
+volume_db = 5.0
+
+[node name="GreatAudio" type="AudioStreamPlayer" parent="." unique_id=847603578]
+stream = ExtResource("3_2yg2i")
+volume_db = 5.0
+
+[node name="ExeAudio" type="AudioStreamPlayer" parent="." unique_id=514723918]
+stream = ExtResource("4_36a2b")
+volume_db = 5.0

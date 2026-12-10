@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c5827ol2gomsj"
+path="res://.godot/imported/Pop sound effect.mp3-e89616609690e74e69686e29cd28183f.mp3str"
+
+[deps]
+
+source_file="res://Audio/Pop sound effect.mp3"
+dest_files=["res://.godot/imported/Pop sound effect.mp3-e89616609690e74e69686e29cd28183f.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

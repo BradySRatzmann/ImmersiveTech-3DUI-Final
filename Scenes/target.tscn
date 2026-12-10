@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dlx01rtrmf6vx"]
+
+[ext_resource type="Script" uid="uid://bg1gj4d7eujym" path="res://Scripts/target2.gd" id="1_2228f"]
+[ext_resource type="Script" uid="uid://b10u66qrprqvg" path="res://Scripts/target.gd" id="1_ls7vh"]
+[ext_resource type="Material" uid="uid://cnjusvrg3rk2" path="res://Materials/Red.tres" id="1_vq1qf"]
+[ext_resource type="AudioStream" uid="uid://bek65jr3866dy" path="res://Audio/Celebration Sound Effect.mp3" id="4_ww0yb"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_7g42v"]
+height = 0.165
+
+[node name="Target" type="Node3D" unique_id=1336779004]
+script = ExtResource("1_2228f")
+
+[node name="Target" type="Area3D" parent="." unique_id=256420438]
+script = ExtResource("1_ls7vh")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Target" unique_id=1030638741]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+height = 0.165
+sides = 32
+material = ExtResource("1_vq1qf")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Target" unique_id=457705464]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+shape = SubResource("CylinderShape3D_7g42v")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Target" unique_id=1091935511]
+stream = ExtResource("4_ww0yb")
+volume_db = 5.0

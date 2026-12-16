@@ -1,0 +1,130 @@
+[gd_scene format=3 uid="uid://o2dviosetb2k"]
+
+[ext_resource type="Script" uid="uid://ce5h60iiwh70u" path="res://Scripts/tut_1.gd" id="1_dxmlv"]
+[ext_resource type="PackedScene" uid="uid://cgagtf0lxbdln" path="res://Scenes/Levels/Tutorial/tut_3.tscn" id="2_buid0"]
+[ext_resource type="Sky" uid="uid://dgbqkx45oxbx6" path="res://Materials/new_sky.tres" id="2_rdf6l"]
+[ext_resource type="PackedScene" uid="uid://cnwp7ndjr4s8y" path="res://Mesh/OculusQuest2TouchController_Left.gltf" id="3_buid0"]
+[ext_resource type="Script" uid="uid://vq4cdplkw4yw" path="res://Scripts/bubble_pointer.gd" id="4_1gfmw"]
+[ext_resource type="Material" uid="uid://by55yd5gf6115" path="res://Materials/Bubble.tres" id="5_looht"]
+[ext_resource type="AudioStream" uid="uid://c5827ol2gomsj" path="res://Audio/Pop sound effect.mp3" id="6_hkx8d"]
+[ext_resource type="PackedScene" uid="uid://bc8lh0rihgxvi" path="res://Mesh/OculusQuest2TouchController_Right.gltf" id="7_q40t4"]
+[ext_resource type="Script" uid="uid://b2l3st4fm7m47" path="res://Scripts/bubble_pointer_right.gd" id="8_ytwhw"]
+[ext_resource type="PackedScene" uid="uid://d3ct0fhurxm4e" path="res://Scenes/planet_target.tscn" id="9_y1bj6"]
+[ext_resource type="Material" uid="uid://c3hcgdy0t5h3m" path="res://Materials/Green.tres" id="10_mkdm3"]
+[ext_resource type="PackedScene" uid="uid://dypigqanyuuqk" path="res://Scenes/button.tscn" id="11_qgoxn"]
+
+[sub_resource type="Environment" id="Environment_epvg7"]
+background_mode = 2
+sky = ExtResource("2_rdf6l")
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_uewss"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_yclcf"]
+radius = 0.25
+height = 0.5
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_irttv"]
+
+[node name="Tut2" type="Node3D" unique_id=1604819289]
+script = ExtResource("1_dxmlv")
+environment_to_load = ExtResource("2_buid0")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1425119961]
+environment = SubResource("Environment_epvg7")
+camera_attributes = SubResource("CameraAttributesPractical_uewss")
+
+[node name="SubViewport" type="SubViewport" parent="WorldEnvironment" unique_id=753444764]
+
+[node name="XROrigin3D" type="XROrigin3D" parent="WorldEnvironment/SubViewport" unique_id=627648504]
+
+[node name="XRCamera3D" type="XRCamera3D" parent="WorldEnvironment/SubViewport/XROrigin3D" unique_id=1001216489]
+
+[node name="XRController3D_left" type="XRController3D" parent="WorldEnvironment/SubViewport/XROrigin3D" unique_id=874700705]
+tracker = &"left_hand"
+
+[node name="OculusQuest2TouchController_Left" parent="WorldEnvironment/SubViewport/XROrigin3D/XRController3D_left" unique_id=1501550856 instance=ExtResource("3_buid0")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="BubblePointer" type="Node3D" parent="WorldEnvironment/SubViewport/XROrigin3D/XRController3D_left" unique_id=554384359]
+script = ExtResource("4_1gfmw")
+throw_history_duration = 0.1
+
+[node name="BubbleMesh" type="MeshInstance3D" parent="WorldEnvironment/SubViewport/XROrigin3D/XRController3D_left/BubblePointer" unique_id=550230335]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.146861e-05, 0.00057178736, 2.3841858e-06)
+mesh = SubResource("SphereMesh_yclcf")
+surface_material_override/0 = ExtResource("5_looht")
+
+[node name="ShapeCast3D" type="ShapeCast3D" parent="WorldEnvironment/SubViewport/XROrigin3D/XRController3D_left/BubblePointer" unique_id=686980066]
+shape = SubResource("SphereShape3D_irttv")
+target_position = Vector3(0, 0, 0)
+collision_mask = 2
+collide_with_areas = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="WorldEnvironment/SubViewport/XROrigin3D/XRController3D_left/BubblePointer" unique_id=664518983]
+stream = ExtResource("6_hkx8d")
+volume_db = 24.0
+
+[node name="XRController3D_right" type="XRController3D" parent="WorldEnvironment/SubViewport/XROrigin3D" unique_id=1177683133]
+tracker = &"right_hand"
+
+[node name="OculusQuest2TouchController_Right" parent="WorldEnvironment/SubViewport/XROrigin3D/XRController3D_right" unique_id=716216618 instance=ExtResource("7_q40t4")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="BubblePointer" type="Node3D" parent="WorldEnvironment/SubViewport/XROrigin3D/XRController3D_right/OculusQuest2TouchController_Right" unique_id=754583316]
+script = ExtResource("8_ytwhw")
+throw_history_duration = 0.1
+
+[node name="BubbleMesh" type="MeshInstance3D" parent="WorldEnvironment/SubViewport/XROrigin3D/XRController3D_right/OculusQuest2TouchController_Right/BubblePointer" unique_id=2030260647]
+mesh = SubResource("SphereMesh_yclcf")
+surface_material_override/0 = ExtResource("5_looht")
+
+[node name="ShapeCast3D" type="ShapeCast3D" parent="WorldEnvironment/SubViewport/XROrigin3D/XRController3D_right/OculusQuest2TouchController_Right/BubblePointer" unique_id=2066230821]
+shape = SubResource("SphereShape3D_irttv")
+target_position = Vector3(0, 0, 0)
+collision_mask = 2
+collide_with_areas = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="WorldEnvironment/SubViewport/XROrigin3D/XRController3D_right/OculusQuest2TouchController_Right/BubblePointer" unique_id=1707974196]
+stream = ExtResource("6_hkx8d")
+volume_db = 5.0
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=1949867155]
+transform = Transform3D(1, 0, 0, 0, -4.3711385e-08, 0.99999994, 0, -0.99999994, -4.3711385e-08, 0, 0, 0.017)
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=1642182941]
+transform = Transform3D(1, 0, 0, 0, -4.3711385e-08, -0.99999994, 0, 0.99999994, -4.3711385e-08, 0, 0, 0.017)
+
+[node name="DirectionalLight3D3" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=1389957547]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0.3449119, 0.017)
+
+[node name="DirectionalLight3D4" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=1421064293]
+transform = Transform3D(1, 0, 0, 0, 1, -1.7484555e-07, 0, 1.7484555e-07, 1, 0, 0.007604122, -2.9802322e-08)
+
+[node name="PlanetTarget3" parent="WorldEnvironment" unique_id=2094087023 node_paths=PackedStringArray("player_camera") instance=ExtResource("9_y1bj6")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, -8.113435)
+points = 30
+gravity_radius = 30.0
+capture_radius = 6.0
+orbit_mode = 1
+orbit_radius_from_player = 10.0
+vertical_orbit_speed = -0.3
+player_camera = NodePath("../SubViewport/XROrigin3D/XRCamera3D")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="WorldEnvironment" unique_id=1689539217]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+use_collision = true
+size = Vector3(10, 0.1, 10)
+material = ExtResource("10_mkdm3")
+
+[node name="MoonSpawner" parent="WorldEnvironment" unique_id=295936056 instance=ExtResource("11_qgoxn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.054582536, 0.39539257, -0.7078091)
+
+[node name="ScoreLabel" type="Label3D" parent="WorldEnvironment" unique_id=230853334]
+transform = Transform3D(0.809017, 0, -0.58778524, 0, 1, 0, 0.58778524, 0, 0.809017, 3.514717, 0.79637384, -4.4046392)
+text = "The planets will orbit around you"
+font_size = 64
+
+[connection signal="button_pressed" from="WorldEnvironment/SubViewport/XROrigin3D/XRController3D_left" to="WorldEnvironment/SubViewport/XROrigin3D/XRController3D_left/BubblePointer" method="_on_xr_controller_3d_left_button_pressed"]
+[connection signal="button_released" from="WorldEnvironment/SubViewport/XROrigin3D/XRController3D_left" to="WorldEnvironment/SubViewport/XROrigin3D/XRController3D_left/BubblePointer" method="_on_xr_controller_3d_left_button_released"]
+[connection signal="button_pressed" from="WorldEnvironment/SubViewport/XROrigin3D/XRController3D_right" to="WorldEnvironment/SubViewport/XROrigin3D/XRController3D_right/OculusQuest2TouchController_Right/BubblePointer" method="_on_xr_controller_3d_right_button_pressed"]
+[connection signal="button_released" from="WorldEnvironment/SubViewport/XROrigin3D/XRController3D_right" to="WorldEnvironment/SubViewport/XROrigin3D/XRController3D_right/OculusQuest2TouchController_Right/BubblePointer" method="_on_xr_controller_3d_right_button_released"]

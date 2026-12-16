@@ -10,6 +10,8 @@
 [ext_resource type="Script" uid="uid://b2l3st4fm7m47" path="res://Scripts/bubble_pointer_right.gd" id="6_6yxgh"]
 [ext_resource type="PackedScene" uid="uid://dxlgbd2cqxv82" path="res://Scenes/button_Tp.tscn" id="7_gqj06"]
 [ext_resource type="PackedScene" uid="uid://d3ct0fhurxm4e" path="res://Scenes/planet_target.tscn" id="9_ot4at"]
+[ext_resource type="Script" uid="uid://cc3kbpor6uih6" path="res://Scripts/score_label_2.gd" id="9_qj6up"]
+[ext_resource type="PackedScene" uid="uid://dxh387pfjymi4" path="res://Scenes/button_Tp_3.tscn" id="11_ot4at"]
 [ext_resource type="PackedScene" uid="uid://dsppehjh31elf" path="res://Scenes/Interactables.tscn" id="11_qj6up"]
 
 [sub_resource type="Environment" id="Environment_smycg"]
@@ -91,9 +93,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.006045699, 1.2127103, -3.09
 text = "Moon Toss"
 font_size = 64
 
+[node name="ScoreLabel2" type="Label3D" parent="WorldEnvironment/ScoreLabel" unique_id=1052940401]
+transform = Transform3D(0.5075383, 0, 0.861629, 0, 1, 0, -0.861629, 0, 0.5075383, -2.9728723, 0.06317127, 0.60000014)
+text = "Nothing"
+font_size = 64
+script = ExtResource("9_qj6up")
+
 [node name="ScoreLabel" type="Label3D" parent="WorldEnvironment/ScoreLabel" unique_id=958843854]
-transform = Transform3D(0.809017, 0, -0.58778524, 0, 1, 0, 0.58778524, 0, 0.809017, 1.2931443, -1.1248177, 1.1744795)
-text = "Push to start Demo"
+transform = Transform3D(0.48785964, 0, -0.87292206, 0, 1, 0, 0.87292206, 0, 0.48785964, 2.225226, -0.41227794, 0.61267114)
+text = "Click a button with 
+the trigger to start"
 font_size = 64
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=835374076]
@@ -108,21 +117,24 @@ transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0
 [node name="DirectionalLight3D4" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=435606278]
 transform = Transform3D(1, 0, 0, 0, 1, -1.7484555e-07, 0, 1.7484555e-07, 1, 0, 0.007604122, -2.9802322e-08)
 
-[node name="PlanetTarget3" parent="WorldEnvironment" unique_id=2094087023 node_paths=PackedStringArray("player_camera") instance=ExtResource("9_ot4at")]
-transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, -5.7263393)
+[node name="PlanetTarget3" parent="WorldEnvironment" unique_id=2094087023 instance=ExtResource("9_ot4at")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -0.0029830933, 0.011385202, -5.7317977)
+mute_audio = true
 points = 30
 gravity_radius = 30.0
 capture_radius = 6.0
 orbit_mode = 3
 orbit_radius_from_player = 20.0
 vertical_orbit_speed = -0.3
-player_camera = NodePath("")
 
-[node name="TP" parent="." unique_id=295936056 instance=ExtResource("7_gqj06")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.011359394, 0.46303135, -0.76086307)
-
-[node name="Interactables" parent="." unique_id=716404357 instance=ExtResource("11_qj6up")]
+[node name="Interactables" parent="WorldEnvironment" unique_id=716404357 instance=ExtResource("11_qj6up")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36900342, 2.5182526, -4.151129)
+
+[node name="TP_2" parent="WorldEnvironment" unique_id=295936056 instance=ExtResource("11_ot4at")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68, 0.463, -0.3)
+
+[node name="TP" parent="." unique_id=303850964 instance=ExtResource("7_gqj06")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6853826, 0.463, -0.3)
 
 [connection signal="button_pressed" from="WorldEnvironment/SubViewport/XROrigin3D/XRController3D_left" to="WorldEnvironment/SubViewport/XROrigin3D/XRController3D_left/BubblePointer" method="_on_xr_controller_3d_left_button_pressed"]
 [connection signal="button_released" from="WorldEnvironment/SubViewport/XROrigin3D/XRController3D_left" to="WorldEnvironment/SubViewport/XROrigin3D/XRController3D_left/BubblePointer" method="_on_xr_controller_3d_left_button_released"]

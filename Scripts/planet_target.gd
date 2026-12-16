@@ -2,6 +2,7 @@
 extends Node3D
 
 # Customizable planet settings
+@export var mute_audio : bool = false
 @export var rotation_speed: float = 1.0 # Radians per second
 @export var points: int = 10
 @export var gravity_radius: float = 15.0
@@ -134,11 +135,11 @@ func _physics_process(delta: float) -> void:
 			ScoreManager.add_score(points)
 
 			# Play scoring audio
-			if points >= 100:
+			if points >= 100 && not mute_audio:
 				exe_audio.play()
-			elif points >= 50:
+			elif points >= 50 && not mute_audio:
 				great_audio.play()
-			else:
+			elif points>=0 && not mute_audio:
 				nice_audio.play()
 
 			# Immediately start orbit

@@ -1,6 +1,8 @@
 
 extends RigidBody3D
 
+
+
 @export var glow_color: Color = Color.CYAN
 @export var emission_energy: float = 3.0
 @export var alpha_transparency: float = 0.5

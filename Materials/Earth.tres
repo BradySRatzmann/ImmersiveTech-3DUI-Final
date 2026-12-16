@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dtnaga272lmxr"]
+
+[ext_resource type="Texture2D" uid="uid://bvu1rp7sixscg" path="res://images/2k_earth_daymap.jpg" id="1_o3wqq"]
+
+[resource]
+albedo_texture = ExtResource("1_o3wqq")

@@ -12,7 +12,7 @@ extends RigidBody3D
 @export var gravity_multiplier: float = 0.3
 
 
-@onready var visual_node: GeometryInstance3D = $CSGBox3D
+@onready var visual_node: GeometryInstance3D = $CSGSphere3D
 
 var original_material: Material = null
 var glow_material: StandardMaterial3D
@@ -29,16 +29,22 @@ func _ready() -> void:
 			randf()
 		)
 
-		# Create the normal, fully opaque material
-		var normal_material = StandardMaterial3D.new()
-		normal_material.albedo_color = glow_color
-		normal_material.transparency = BaseMaterial3D.TRANSPARENCY_DISABLED
+		# Get the existing material and make an instance-specific copy
+		var existing_material = visual_node.material
 
-		original_material = normal_material
-		visual_node.material_override = original_material
+		if existing_material:
+			original_material = existing_material.duplicate()
+		else:
+			original_material = StandardMaterial3D.new()
 
-		# Create the glowing highlight material
-		glow_material = StandardMaterial3D.new()
+		# Change the color while preserving the existing texture
+		if original_material is StandardMaterial3D:
+			original_material.albedo_color = glow_color
+
+		visual_node.material = original_material
+
+		# Create a copy for the glowing highlight
+		glow_material = original_material.duplicate()
 		glow_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 
 		var transparent_color = glow_color
@@ -60,9 +66,9 @@ func highlight(enable: bool) -> void:
 		return
 
 	if enable:
-		visual_node.material_override = glow_material
+		visual_node.material = glow_material
 	else:
-		visual_node.material_override = original_material
+		visual_node.material = original_material
 
 
 func pick_up(_hand: Node3D) -> void:

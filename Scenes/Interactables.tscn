@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://dsppehjh31elf"]
 
 [ext_resource type="Script" uid="uid://cxuhtfvp5fhl1" path="res://Scripts/interactable_object.gd" id="1_6nf2i"]
-[ext_resource type="Material" uid="uid://bies3qntc2kxe" path="res://Materials/Blue.tres" id="2_uo071"]
+[ext_resource type="Material" uid="uid://djb5fxq1rygh4" path="res://Materials/moon.tres" id="2_6nf2i"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_lx6g3"]
+[sub_resource type="SphereShape3D" id="SphereShape3D_7g42v"]
+radius = 1.0
 
 [node name="Interactables" type="Node3D" unique_id=716404357]
 
@@ -11,13 +12,12 @@
 collision_layer = 3
 collision_mask = 3
 script = ExtResource("1_6nf2i")
-throw_multiplier = 3.0
+throw_multiplier = 4.0
 despawn_height = -100.0
-
-[node name="CSGBox3D" type="CSGBox3D" parent="MovableCSGObject2" unique_id=1765411412]
-size = Vector3(0.5, 0.5, 0.5)
-material = ExtResource("2_uo071")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MovableCSGObject2" unique_id=1062819006]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
-shape = SubResource("BoxShape3D_lx6g3")
+shape = SubResource("SphereShape3D_7g42v")
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="MovableCSGObject2" unique_id=1488761625]
+material = ExtResource("2_6nf2i")

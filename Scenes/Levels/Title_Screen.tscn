@@ -2,12 +2,19 @@
 
 [ext_resource type="PackedScene" uid="uid://cnwp7ndjr4s8y" path="res://Mesh/OculusQuest2TouchController_Left.gltf" id="1_3dv6r"]
 [ext_resource type="Script" uid="uid://cv4rsg60hjyax" path="res://Scripts/XR_Start.gd" id="1_j6esa"]
+[ext_resource type="Sky" uid="uid://dgbqkx45oxbx6" path="res://Materials/new_sky.tres" id="2_1bk1f"]
 [ext_resource type="Script" uid="uid://vq4cdplkw4yw" path="res://Scripts/bubble_pointer.gd" id="2_gqj06"]
 [ext_resource type="Material" uid="uid://by55yd5gf6115" path="res://Materials/Bubble.tres" id="3_j6esa"]
 [ext_resource type="AudioStream" uid="uid://c5827ol2gomsj" path="res://Audio/Pop sound effect.mp3" id="4_tx22t"]
 [ext_resource type="PackedScene" uid="uid://bc8lh0rihgxvi" path="res://Mesh/OculusQuest2TouchController_Right.gltf" id="5_lnh8l"]
 [ext_resource type="Script" uid="uid://b2l3st4fm7m47" path="res://Scripts/bubble_pointer_right.gd" id="6_6yxgh"]
 [ext_resource type="PackedScene" uid="uid://dxlgbd2cqxv82" path="res://Scenes/button_Tp.tscn" id="7_gqj06"]
+[ext_resource type="PackedScene" uid="uid://d3ct0fhurxm4e" path="res://Scenes/planet_target.tscn" id="9_ot4at"]
+[ext_resource type="PackedScene" uid="uid://dsppehjh31elf" path="res://Scenes/Interactables.tscn" id="11_qj6up"]
+
+[sub_resource type="Environment" id="Environment_smycg"]
+background_mode = 2
+sky = ExtResource("2_1bk1f")
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_g57fv"]
 
@@ -21,6 +28,7 @@ height = 0.5
 script = ExtResource("1_j6esa")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1461793966]
+environment = SubResource("Environment_smycg")
 camera_attributes = SubResource("CameraAttributesPractical_g57fv")
 
 [node name="SubViewport" type="SubViewport" parent="WorldEnvironment" unique_id=692447627]
@@ -80,7 +88,7 @@ volume_db = 5.0
 
 [node name="ScoreLabel" type="Label3D" parent="WorldEnvironment" unique_id=1638366564]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.006045699, 1.2127103, -3.090625)
-text = "TITLE SCREEN (WIP)"
+text = "Moon Toss"
 font_size = 64
 
 [node name="ScoreLabel" type="Label3D" parent="WorldEnvironment/ScoreLabel" unique_id=958843854]
@@ -88,8 +96,33 @@ transform = Transform3D(0.809017, 0, -0.58778524, 0, 1, 0, 0.58778524, 0, 0.8090
 text = "Push to start Demo"
 font_size = 64
 
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=835374076]
+transform = Transform3D(1, 0, 0, 0, -4.3711385e-08, 0.99999994, 0, -0.99999994, -4.3711385e-08, 0, 0, 0.017)
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=719921111]
+transform = Transform3D(1, 0, 0, 0, -4.3711385e-08, -0.99999994, 0, 0.99999994, -4.3711385e-08, 0, 0, 0.017)
+
+[node name="DirectionalLight3D3" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=597595845]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0.3449119, 0.017)
+
+[node name="DirectionalLight3D4" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=435606278]
+transform = Transform3D(1, 0, 0, 0, 1, -1.7484555e-07, 0, 1.7484555e-07, 1, 0, 0.007604122, -2.9802322e-08)
+
+[node name="PlanetTarget3" parent="WorldEnvironment" unique_id=2094087023 node_paths=PackedStringArray("player_camera") instance=ExtResource("9_ot4at")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, -5.7263393)
+points = 30
+gravity_radius = 30.0
+capture_radius = 6.0
+orbit_mode = 3
+orbit_radius_from_player = 20.0
+vertical_orbit_speed = -0.3
+player_camera = NodePath("")
+
 [node name="TP" parent="." unique_id=295936056 instance=ExtResource("7_gqj06")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.011359394, -0.045057535, -1.2684786)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.011359394, 0.46303135, -0.76086307)
+
+[node name="Interactables" parent="." unique_id=716404357 instance=ExtResource("11_qj6up")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36900342, 2.5182526, -4.151129)
 
 [connection signal="button_pressed" from="WorldEnvironment/SubViewport/XROrigin3D/XRController3D_left" to="WorldEnvironment/SubViewport/XROrigin3D/XRController3D_left/BubblePointer" method="_on_xr_controller_3d_left_button_pressed"]
 [connection signal="button_released" from="WorldEnvironment/SubViewport/XROrigin3D/XRController3D_left" to="WorldEnvironment/SubViewport/XROrigin3D/XRController3D_left/BubblePointer" method="_on_xr_controller_3d_left_button_released"]

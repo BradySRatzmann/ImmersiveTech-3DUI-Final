@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://d3ct0fhurxm4e"]
 
 [ext_resource type="Script" uid="uid://dum6ucmqlta5q" path="res://Scripts/planet_target.gd" id="1_g5pj7"]
+[ext_resource type="Material" uid="uid://b0u636ua4nplo" path="res://Materials/Mercury.tres" id="2_2yg2i"]
 [ext_resource type="AudioStream" uid="uid://dsmsm5e8c32u2" path="res://Audio/nice.wav" id="2_suuhm"]
 [ext_resource type="AudioStream" uid="uid://cpsg0f3gjws0d" path="res://Audio/great.wav" id="3_2yg2i"]
 [ext_resource type="AudioStream" uid="uid://lns0m22dfcdy" path="res://Audio/exe.wav" id="4_36a2b"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_e3fpe"]
+material = ExtResource("2_2yg2i")
 radius = 0.75
 height = 1.5
 
@@ -13,7 +15,7 @@ height = 1.5
 radius = 1.0
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_7g42v"]
-radius = 5.0
+radius = 2.765
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_50pog"]
 radius = 1.0

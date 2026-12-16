@@ -1,0 +1,11 @@
+[gd_resource type="Sky" format=3 uid="uid://dgbqkx45oxbx6"]
+
+[ext_resource type="Texture2D" uid="uid://d1g31pgx8nrgv" path="res://images/Texturelabs_Sky_168S.jpg" id="1_pjsn5"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_ftega"]
+panorama = ExtResource("1_pjsn5")
+filter = false
+energy_multiplier = 0.4
+
+[resource]
+sky_material = SubResource("PanoramaSkyMaterial_ftega")

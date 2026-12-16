@@ -2,6 +2,7 @@
 extends Node3D
 
 # Customizable planet settings
+@export var rotation_speed: float = 1.0 # Radians per second
 @export var points: int = 10
 @export var gravity_radius: float = 15.0
 @export var capture_radius: float = 3.0
@@ -59,37 +60,51 @@ func _ready() -> void:
 	vertical_angle = 0.0
 
 
+
 func _process(delta: float) -> void:
 	# Don't orbit if disabled or no camera is assigned
 	if orbit_mode == OrbitMode.NONE or player_camera == null:
 		return
 
-	# Update horizontal rotation
+	# Update orbit angles
 	if orbit_mode == OrbitMode.HORIZONTAL or orbit_mode == OrbitMode.BOTH:
 		orbit_angle += horizontal_orbit_speed * delta
 
-	# Update vertical rotation
 	if orbit_mode == OrbitMode.VERTICAL or orbit_mode == OrbitMode.BOTH:
 		vertical_angle += vertical_orbit_speed * delta
 
-	# Calculate horizontal orbit direction
-	var horizontal_offset = Vector3(
-		cos(orbit_angle),
-		0.0,
-		sin(orbit_angle)
-	)
+	var orbit_offset = Vector3.ZERO
 
-	# Apply vertical rotation
-	var vertical_rotation = Basis(Vector3.RIGHT, vertical_angle)
-	var orbit_direction = vertical_rotation * horizontal_offset
+	if orbit_mode == OrbitMode.HORIZONTAL:
+		# Horizontal circle (XZ plane)
+		orbit_offset = Vector3(
+			cos(orbit_angle),
+			0.0,
+			sin(orbit_angle)
+		) * orbit_radius_from_player
+
+	elif orbit_mode == OrbitMode.VERTICAL:
+		# Vertical circle (YZ plane)
+		orbit_offset = Vector3(
+			0.0,
+			cos(vertical_angle),
+			sin(vertical_angle)
+		) * orbit_radius_from_player
+
+	elif orbit_mode == OrbitMode.BOTH:
+		# Combined 3D orbit with a constant radius
+		orbit_offset = Vector3(
+			cos(orbit_angle) * cos(vertical_angle),
+			sin(vertical_angle),
+			sin(orbit_angle) * cos(vertical_angle)
+		) * orbit_radius_from_player
 
 	# Move planet around the player
-	global_position = player_camera.global_position + (
-		orbit_direction * orbit_radius_from_player
-	) + Vector3.UP * player_orbit_height
+	global_position = player_camera.global_position + orbit_offset + Vector3.UP * player_orbit_height
 
 
 func _physics_process(delta: float) -> void:
+	rotate_y(rotation_speed * delta)
 	# Check objects inside the gravity field
 	for body in gravity_field.get_overlapping_bodies():
 		if not body is RigidBody3D:
@@ -190,14 +205,32 @@ func _remove_oldest_object() -> void:
 
 	print("Removed oldest orbiting object to make room.")
 	
+
 func update_planet_color() -> void:
-	var material = StandardMaterial3D.new()
+	var planet_name: String = ""
 
-	if points < 50:
-		material.albedo_color = Color.GREEN
+	if points < 20:
+		planet_name = "Mercury"
+	elif points < 30:
+		planet_name = "Venus"
+	elif points < 40:
+		planet_name = "Earth"
+	elif points < 50:
+		planet_name = "Mars"
+	elif points < 60:
+		planet_name = "Jupiter"
+	elif points < 70:
+		planet_name = "Saturn"
 	elif points < 100:
-		material.albedo_color = Color.YELLOW
+		planet_name = "Uranus"
 	else:
-		material.albedo_color = Color.RED
+		planet_name = "Neptune"
 
-	$PlanetMesh.material_override = material
+	var material_path = "res://Materials/" + planet_name + ".tres"
+
+	var material = load(material_path) as Material
+
+	if material:
+		$PlanetMesh.material_override = material
+	else:
+		push_warning("Could not load planet material: " + material_path)

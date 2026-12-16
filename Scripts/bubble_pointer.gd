@@ -33,6 +33,9 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if delta <= 0.0:
+		return
+
 	# Calculate controller velocity
 	history_clock += delta
 
@@ -41,6 +44,12 @@ func _physics_process(delta: float) -> void:
 	) / delta
 
 	previous_pointer_position = global_position
+
+	# Check whether the held object still exists
+	if held_object != null and not is_instance_valid(held_object):
+		held_object = null
+		velocity_history.clear()
+		velocity_timestamps.clear()
 
 	# Keep held object attached to pointer
 	if held_object:
@@ -60,7 +69,10 @@ func _physics_process(delta: float) -> void:
 
 		return
 
+	# Clear target when bubble is hidden
 	if not bubble_mesh.visible:
+		_unfocus_target(current_target)
+		current_target = null
 		return
 
 	shape_cast.force_shapecast_update()
@@ -74,13 +86,18 @@ func _physics_process(delta: float) -> void:
 			var collider = shape_cast.get_collider(i)
 
 			if collider is Node3D:
+				var interactable = _find_interactable(collider)
+
+				if interactable == null:
+					continue
+
 				var dist = bubble_center.distance_to(
-					collider.global_position
+					interactable.global_position
 				)
 
 				if dist < min_distance:
 					min_distance = dist
-					closest_node = collider
+					closest_node = interactable
 
 	if closest_node != current_target:
 		_unfocus_target(current_target)
@@ -88,11 +105,27 @@ func _physics_process(delta: float) -> void:
 		_focus_target(current_target)
 
 
+# Find the actual interactable object, including parent nodes
+func _find_interactable(collider: Node) -> Node3D:
+	var candidate = collider
+
+	while candidate != null and candidate != self:
+		if candidate is Node3D:
+			if candidate.is_in_group("interactable_buttons") \
+			or candidate.has_method("pick_up") \
+			or candidate.has_method("press"):
+				return candidate as Node3D
+
+		candidate = candidate.get_parent()
+
+	return null
+
+
 # Left controller trigger pressed
 func _on_xr_controller_3d_left_button_pressed(action_name: String) -> void:
 
 	if action_name == "trigger_click" and bubble_mesh.visible:
-		if current_target and not held_object:
+		if current_target != null and is_instance_valid(current_target) and not held_object:
 
 			# Activate buttons instead of picking them up
 			if current_target.is_in_group("interactable_buttons"):
@@ -101,6 +134,9 @@ func _on_xr_controller_3d_left_button_pressed(action_name: String) -> void:
 				return
 
 			# Normal object pickup
+			if not current_target.has_method("pick_up"):
+				return
+
 			held_object = current_target
 
 			# Reset velocity history when picking up
@@ -109,20 +145,24 @@ func _on_xr_controller_3d_left_button_pressed(action_name: String) -> void:
 			history_clock = 0.0
 			previous_pointer_position = global_position
 
-			if held_object.has_method("pick_up"):
-				held_object.pick_up(self)
+			held_object.pick_up(self)
 
 			_unfocus_target(held_object)
+			current_target = null
 
 	elif action_name == "ax_button":
 		bubble_mesh.visible = not bubble_mesh.visible
+
+		if not bubble_mesh.visible:
+			_unfocus_target(current_target)
+			current_target = null
 
 
 # Left controller trigger released
 func _on_xr_controller_3d_left_button_released(action_name: String) -> void:
 
 	if action_name == "trigger_click":
-		if held_object:
+		if held_object and is_instance_valid(held_object):
 
 			# Calculate average velocity
 			var average_velocity = Vector3.ZERO
@@ -137,17 +177,17 @@ func _on_xr_controller_3d_left_button_released(action_name: String) -> void:
 			if held_object.has_method("drop"):
 				held_object.drop(average_velocity)
 
-			held_object = null
+		held_object = null
 
-			velocity_history.clear()
-			velocity_timestamps.clear()
+		velocity_history.clear()
+		velocity_timestamps.clear()
 
 
 func _focus_target(target: Node3D) -> void:
-	if target and target.has_method("highlight"):
+	if target and is_instance_valid(target) and target.has_method("highlight"):
 		target.highlight(true)
 
 
 func _unfocus_target(target: Node3D) -> void:
-	if target and target.has_method("highlight"):
+	if target and is_instance_valid(target) and target.has_method("highlight"):
 		target.highlight(false)

@@ -32,6 +32,10 @@ script = ExtResource("1_smycg")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
 mesh = SubResource("CylinderMesh_kl638")
 
+[node name="Label3D" type="Label3D" parent="Button/ButtonMesh" unique_id=1407424560]
+transform = Transform3D(0.45, 0, 0, 0, -1.9670125e-08, 0.45, 0, -0.45, -1.9670125e-08, 0, 0.10202587, 0)
+text = "Spawn New Moon"
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Button" unique_id=1390144552]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
 shape = SubResource("CylinderShape3D_50pog")
@@ -40,6 +44,7 @@ shape = SubResource("CylinderShape3D_50pog")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0533807, 0)
 
 [node name="CSGSphere3D" type="CSGSphere3D" parent="SpawnPoint" unique_id=1479942012]
+visible = false
 radius = 0.01
 
 [node name="SpawnAudio" type="AudioStreamPlayer" parent="." unique_id=1160107349]

@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b8m4rjlm8we8y"]
+
+[ext_resource type="Texture2D" uid="uid://4o66brko2g48" path="res://images/2k_saturn.jpg" id="1_o76bn"]
+
+[resource]
+albedo_texture = ExtResource("1_o76bn")

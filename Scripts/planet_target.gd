@@ -135,9 +135,9 @@ func _physics_process(delta: float) -> void:
 			ScoreManager.add_score(points)
 
 			# Play scoring audio
-			if points >= 100 && not mute_audio:
+			if points >= 80 && not mute_audio:
 				exe_audio.play()
-			elif points >= 50 && not mute_audio:
+			elif points >= 45 && not mute_audio:
 				great_audio.play()
 			elif points>=0 && not mute_audio:
 				nice_audio.play()
@@ -222,7 +222,7 @@ func update_planet_color() -> void:
 		planet_name = "Jupiter"
 	elif points < 70:
 		planet_name = "Saturn"
-	elif points < 100:
+	elif points < 80:
 		planet_name = "Uranus"
 	else:
 		planet_name = "Neptune"

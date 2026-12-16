@@ -33,7 +33,7 @@ script = ExtResource("1_nlqrh")
 
 [node name="GameManager" type="Node3D" parent="." unique_id=1851405178]
 script = ExtResource("2_ngxpw")
-game_duration = 30.0
+game_duration = 90.0
 summary_scene = ExtResource("3_trw0a")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1476602144]
@@ -149,6 +149,72 @@ capture_radius = 6.0
 orbit_mode = 3
 orbit_radius_from_player = 20.0
 vertical_orbit_speed = -0.3
+player_camera = NodePath("../WorldEnvironment/SubViewport/XROrigin3D/XRCamera3D")
+
+[node name="PlanetTarget4" parent="." unique_id=1988396663 node_paths=PackedStringArray("player_camera") instance=ExtResource("12_6vjt7")]
+transform = Transform3D(1.255, 0, 0, 0, 1.255, 0, 0, 0, 1.255, 0, 0, 0)
+points = 40
+gravity_radius = 30.0
+capture_radius = 6.0
+orbit_mode = 1
+orbit_radius_from_player = 25.0
+horizontal_orbit_speed = -0.2
+vertical_orbit_speed = -0.3
+player_camera = NodePath("../WorldEnvironment/SubViewport/XROrigin3D/XRCamera3D")
+
+[node name="PlanetTarget5" parent="." unique_id=1977470660 node_paths=PackedStringArray("player_camera") instance=ExtResource("12_6vjt7")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0.0141836405, -2.3841858e-07, -0.007748604)
+points = 50
+gravity_radius = 60.0
+capture_radius = 16.0
+orbit_mode = 3
+orbit_radius_from_player = 50.0
+horizontal_orbit_speed = 0.25
+vertical_orbit_speed = 0.3
+player_camera = NodePath("../WorldEnvironment/SubViewport/XROrigin3D/XRCamera3D")
+
+[node name="PlanetTarget6" parent="." unique_id=748287352 node_paths=PackedStringArray("player_camera") instance=ExtResource("12_6vjt7")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0.056734562, -9.536743e-07, -0.030994415)
+points = 60
+gravity_radius = 80.0
+capture_radius = 16.0
+orbit_mode = 2
+orbit_radius_from_player = 65.0
+horizontal_orbit_speed = 0.25
+vertical_orbit_speed = 0.3
+player_camera = NodePath("../WorldEnvironment/SubViewport/XROrigin3D/XRCamera3D")
+
+[node name="PlanetTarget7" parent="." unique_id=382676865 node_paths=PackedStringArray("player_camera") instance=ExtResource("12_6vjt7")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0.0141836405, -2.3841858e-07, -0.007748604)
+points = 70
+gravity_radius = 60.0
+capture_radius = 16.0
+orbit_mode = 2
+orbit_radius_from_player = 80.0
+horizontal_orbit_speed = 0.25
+vertical_orbit_speed = 0.3
+player_camera = NodePath("../WorldEnvironment/SubViewport/XROrigin3D/XRCamera3D")
+
+[node name="PlanetTarget8" parent="." unique_id=1341655581 node_paths=PackedStringArray("player_camera") instance=ExtResource("12_6vjt7")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0.0141836405, -2.3841858e-07, -0.007748604)
+points = 85
+gravity_radius = 60.0
+capture_radius = 16.0
+orbit_mode = 3
+orbit_radius_from_player = 90.0
+horizontal_orbit_speed = -0.25
+vertical_orbit_speed = -0.3
+player_camera = NodePath("../WorldEnvironment/SubViewport/XROrigin3D/XRCamera3D")
+
+[node name="PlanetTarget9" parent="." unique_id=738209046 node_paths=PackedStringArray("player_camera") instance=ExtResource("12_6vjt7")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, -0.008)
+points = 70
+gravity_radius = 60.0
+capture_radius = 16.0
+orbit_mode = 1
+orbit_radius_from_player = 100.0
+horizontal_orbit_speed = 0.25
+vertical_orbit_speed = 0.3
 player_camera = NodePath("../WorldEnvironment/SubViewport/XROrigin3D/XRCamera3D")
 
 [connection signal="button_pressed" from="WorldEnvironment/SubViewport/XROrigin3D/XRController3D_left" to="WorldEnvironment/SubViewport/XROrigin3D/XRController3D_left/BubblePointer" method="_on_xr_controller_3d_left_button_pressed"]

@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cwjc1kf1sm6j4"]
+
+[ext_resource type="Script" uid="uid://dtxpgcbnpp27t" path="res://Scripts/MusicManager.gd" id="1_iysw5"]
+[ext_resource type="AudioStream" uid="uid://g3u1u4tsmhc6" path="res://Audio/The Planets - Nr.3 - Mercury, the Winged Messenger - Gustav Holst - Berlin Philharmonic Orchestra.mp3" id="2_6b4sy"]
+
+[node name="MusicManager" type="Node3D" unique_id=929403176]
+script = ExtResource("1_iysw5")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=616878766]
+stream = ExtResource("2_6b4sy")
+volume_db = -1.0

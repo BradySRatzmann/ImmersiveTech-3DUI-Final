@@ -104,7 +104,6 @@ transform = Transform3D(1, 0, 0, 0, 1, -1.7484555e-07, 0, 1.7484555e-07, 1, 0, 0
 
 [node name="PlanetTarget3" parent="WorldEnvironment" unique_id=2094087023 node_paths=PackedStringArray("player_camera") instance=ExtResource("9_7f5se")]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, -5.7263393)
-mute_audio = true
 points = 30
 gravity_radius = 30.0
 capture_radius = 6.0
